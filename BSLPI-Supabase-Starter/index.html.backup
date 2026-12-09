@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b1a">
+  <title>BSLPI</title>
+  <link rel="icon" href="System_Photos/student-logo.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="calendar.css">
+  <link rel="stylesheet" href="refinements.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="Student Hub home">
+        <img src="System_Photos/student-logo.png" alt="" class="brand-mark">
+        <span>BSLPI</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="home"><span class="nav-icon icon-slot" data-icon-slot="home" data-fallback="System_Photos/house-regular.png"></span>Home</button>
+        <button class="nav-item" data-view="notes"><span class="nav-icon icon-slot" data-icon-slot="notes" data-fallback="System_Photos/note-sticky-regular.png"></span>Notes</button>
+        <button class="nav-item" data-view="tasks"><span class="nav-icon icon-slot" data-icon-slot="tasks" data-fallback="System_Photos/list-check-solid.png"></span>Tasks</button>
+        <button class="nav-item" data-view="calendar"><span class="nav-icon icon-slot" data-icon-slot="calendar" data-fallback="System_Photos/calendar-days-regular.png"></span>Calendar</button>
+        <button class="nav-item" data-view="reminders"><span class="nav-icon icon-slot" data-icon-slot="reminders" data-fallback="System_Photos/bell-regular.png"></span>Reminders</button>
+        <button class="nav-item" data-view="archives"><span class="nav-icon icon-slot" data-icon-slot="archives" data-fallback="System_Photos/folder-regular.png"></span>Archives</button>
+      </nav>
+
+      <div class="side-rule"></div>
+      <div class="side-heading"><span>Categories</span><button class="icon-button" id="addCategory" aria-label="Add category" title="Add category">+</button></div>
+      <div class="category-list" id="categoryList"></div>
+      <div class="side-rule"></div>
+      <div class="side-heading quick-heading">Quick Tools</div>
+      <button class="quick-link" data-view="study"><span class="icon-slot" data-icon-slot="study" data-fallback="System_Photos/alarm-clock-regular.png"></span>Study timer</button>
+      <button class="quick-link" data-view="goals"><span class="icon-slot" data-icon-slot="goals" data-fallback="System_Photos/bullseye-solid.png"></span>Weekly goals</button>
+      <button class="quick-link" data-action="sync"><span class="icon-slot" data-icon-slot="sync" data-fallback="System_Photos/cloud-regular.png"></span>Cloud sync</button>
+      <button class="quick-link" data-view="appearance"><span class="icon-slot" data-icon-slot="settings" data-fallback="System_Photos/gear-solid.png"></span>Appearance</button>
+      <button class="quick-link" data-view="bin"><span class="icon-slot" data-icon-slot="bin" data-fallback="System_Photos/trash-can.png"></span>Bin</button>
+    </aside>
+
+    <main class="main-area">
+      <header class="toolbar">
+        <div class="mobile-brand"><img src="System_Photos/student-logo.png" alt="">BSLPI</div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="globalSearch" type="search" placeholder="Search anything..." aria-label="Search notes and tasks"><kbd>Ctrl K</kbd></label>
+        <div class="toolbar-actions">
+          <button class="profile-button" id="profileButton"><span class="avatar icon-slot" data-icon-slot="avatar" data-fallback="System_Photos/profile-placeholder.svg"></span><span id="userName">Student</span><span class="chevron">⌄</span></button>
+        </div>
+      </header>
+
+      <section class="welcome-row" id="pageHeading">
+        <div><h1>Welcome, <span id="welcomeName">Student</span></h1><p>Boost Student Learning. Plan and Inspire</p><p>Stay organized. Be productive. Make it happen.</p></div>
+        <button class="primary-button" id="newNoteButton"><span>+</span> New note</button>
+      </section>
+
+      <section class="dashboard-grid" id="dashboardGrid" aria-label="Dashboard">
+        <article class="panel calendar-panel">
+          <div class="month-head"><h2 class="month-label">October <span>2026</span></h2><div><button class="icon-button" data-calendar-move="-1" aria-label="Previous month">‹</button><button class="icon-button" data-calendar-move="1" aria-label="Next month">›</button></div></div>
+          <div class="calendar-content"><div class="mini-calendar"></div><div class="today-events"><h3 class="home-events-heading">Events for <span class="home-event-date"></span></h3><div class="home-event-list"></div><button class="calendar-sync" data-view="calendar">Open calendar <span>›</span></button></div></div>
+        </article>
+
+        <article class="panel day-panel">
+          <div class="panel-heading"><h2><span class="accent-bar"></span>My day</h2><button class="icon-button" id="dayOptions" aria-label="Add today's task" title="Add today's task">＋</button></div>
+          <div class="stat-grid"><div><strong id="taskCount">0</strong><small>Tasks</small></div><div><strong id="doneCount">0</strong><small>Done</small></div><div><strong id="overdueCount">0</strong><small>Overdue</small></div></div>
+        </article>
+
+        <article class="panel upcoming-panel">
+          <div class="panel-heading"><h2><span class="panel-icon icon-slot" data-icon-slot="tasks" data-fallback="System_Photos/list-check-solid.png"></span>Upcoming tasks</h2><button class="text-button" data-view="tasks">View all</button></div>
+          <div id="upcomingTasks" class="check-list"></div>
+          <button class="text-add" data-action="new-task">+ Add a task</button>
+        </article>
+
+        <article class="panel notes-panel">
+          <div class="panel-heading"><h2><span class="panel-icon icon-slot" data-icon-slot="notes" data-fallback="▤"></span>Notes</h2><div class="notes-panel-actions"><button class="text-button" data-action="new-note">+ New note</button><button class="text-button" data-view="notes">View all&nbsp; ›</button></div></div>
+          <div id="homeNotesGrid" class="home-notes-grid"></div>
+        </article>
+
+        <article class="panel reminders-panel">
+          <div class="panel-heading"><h2>Tasks &amp; reminders <span class="count-badge" id="reminderCount">0</span></h2><button class="text-button" data-view="reminders">View all&nbsp; ›</button></div>
+          <div id="reminderCards" class="reminder-cards"></div>
+            <button class="text-add" data-action="new-reminder">+ Add a reminder</button>
+        </article>
+
+        <article class="panel goals-panel">
+          <div class="panel-heading"><h2><span class="panel-icon icon-slot" data-icon-slot="goals" data-fallback="◎"></span>Weekly goals</h2><button class="text-button" id="addGoal">+ Add</button></div>
+            <div class="goal-list" id="goalList"></div>
+        </article>
+
+        <article class="panel calendar-agenda-panel">
+          <div class="panel-heading"><h2><span class="panel-icon icon-slot" data-icon-slot="calendar" data-fallback="System_Photos/calendar-days-regular.png"></span>Calendar</h2><button class="text-button" data-view="calendar">View all&nbsp; ›</button></div>
+            <div class="agenda-empty agenda-preview">Nothing scheduled for today.</div>
+          <div class="timer-bar"><span class="tomato icon-slot" data-icon-slot="study" data-fallback="◴"></span><div><small>Study timer</small><strong id="timerDisplay" data-timer-display>25:00</strong></div><button id="timerButton" data-timer-toggle aria-label="Start study timer">▶</button></div>
+        </article>
+
+        <article class="panel affirmation-panel"><div class="quote-mark">“</div><div><h2>Daily thought</h2><p id="dailyThought">Small steps every day add up to big change.</p></div><button class="icon-button" id="newThought" aria-label="New daily thought">↻</button></article>
+        <article class="panel progress-panel"><div class="panel-heading"><h2>Weekly progress</h2><span id="progressPercent">0%</span></div><div class="progress-track"><span id="progressBar"></span></div></article>
+      </section>
+        <section class="list-view" id="listView" hidden></section>
+    <section class="note-editor-view" id="noteEditorView" aria-label="Note editor" hidden>
+      <header class="editor-topbar"><button class="editor-back" id="closeNoteEditor"><span class="editor-back-arrow" aria-hidden="true">←</span><span>Back to notes</span></button><span class="editor-status" id="editorStatus">New note</span><button class="editor-delete" id="archiveNoteButton" aria-label="Archive note" title="Archive note" hidden><span class="icon-slot" data-icon-slot="archiveNote" data-fallback="System_Photos/folder-regular.png"></span></button><button class="editor-delete" id="deleteNoteButton" aria-label="Delete note" title="Delete note" hidden><span class="icon-slot" data-icon-slot="deleteNote" data-fallback="System_Photos/delete-left-solid.png"></span></button><label class="note-editor-attach" for="noteAttachmentInput">＋ Add file</label><input id="noteAttachmentInput" class="note-attachment-input" type="file" accept=".docx,.pdf,.pptx,image/*" multiple aria-label="Choose files to attach to note"><button class="primary-button" id="saveNoteButton">Save note</button></header>
+      <div class="note-editor-content">
+        <div class="editor-title-row"><input id="noteTitleInput" type="text" maxlength="120" placeholder="Untitled note" aria-label="Note title"><label class="category-select-wrap"><span>Category</span><select id="noteCategorySelect"><option value="">No category</option></select></label></div>
+        <textarea id="noteBodyInput" placeholder="Start writing your note..." aria-label="Note content"></textarea>
+        <div class="note-editor-attachments" id="noteEditorAttachments" aria-live="polite"></div>
+        <footer class="editor-footer"><span>Saved on this device</span><span id="editorWordCount">0 words</span></footer>
+      </div>
+    </section>
+    <dialog class="input-dialog" id="inputDialog">
+      <form id="inputDialogForm">
+        <h2 id="inputDialogTitle">Add item</h2>
+        <label id="inputDialogLabel" for="inputDialogValue">Name</label>
+        <input id="inputDialogValue" type="text" maxlength="120" autocomplete="off">
+        <label class="dialog-date-label" id="inputDialogDateLabel" for="inputDialogDate">Reminder time</label>
+        <input class="dialog-date-input" id="inputDialogDate" type="datetime-local">
+        <div class="dialog-actions"><button class="dialog-cancel" id="inputDialogCancel" type="button">Cancel</button><button class="primary-button" type="submit">Save</button></div>
+      </form>
+    </dialog>
+    </main>
+  </div>
+  <div class="footer" id="footer"><span>BSLPI &copy; 2026</span><span>Version 1.0.0</span></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+  <script src="logo-theme.js"></script>
+</body>
+</html>
