@@ -1,7 +1,0 @@
-1) Read README-SETUP.md
-2) Create Supabase project and run supabase-setup.sql
-3) Configure Google provider and redirect URLs
-4) Fill supabase-config.js with Project URL and anon key
-5) Serve the folder over localhost (VS Code Live Server)
-6) Test two separate Google accounts before deploying
-7) Follow README-SETUP.md steps 7–12 to configure automatic email reminders
